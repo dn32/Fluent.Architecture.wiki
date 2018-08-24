@@ -8,34 +8,34 @@ public virtual void Add(T entity);
 public virtual void AddRange(params T[] entities);
 
 /// Retorna a quantidade de itens existentes que satisfaçam a uma especificação
-public virtual int Count(SpecificationIQueryableSpec<T> spec);
+public virtual int Count(FluentSpecification<T> spec);
 
 /// Retorna a quantidade de itens existentes que satisfaçam a uma especificação
-public virtual int Count<TO>(SpecificationSelectIQueryableSpec<T, TO> spec);
+public virtual int Count<TO>(FluentSelectSpecification<T, TO> spec);
 
 /// Remove um item do banco de dados baseado em seu identificador.
 public virtual void Delete(int id);
 
 /// Avalia se um item existe no banco de dados, baseado em uma especificação.
-public virtual bool Exists(SpecificationIQueryableSpec<T> spec);
+public virtual bool Exists(FluentSpecification<T> spec);
 
 /// Avalia se um item existe no banco de dados, baseado em uma especificação.
-public virtual bool Exists<TO>(SpecificationSelectIQueryableSpec<T, TO> spec);
+public virtual bool Exists<TO>(FluentSelectSpecification<T, TO> spec);
 
 /// Consulta um item no banco de dados com base em seu id.
 public virtual T Find(int id);
 
 /// Executa uma solicitação baseada em uma especificação e retorna uma lista paginada de resultados.
-public virtual List<T> Spec(SpecificationIQueryableSpec<T> spec, FluentPagination pagination = null);
+public virtual List<T> Spec(FluentSpecification<T> spec, FluentPagination pagination = null);
 
 /// Executa uma solicitação baseada em uma especificação e retorna uma lista paginada de resultados.
-public virtual List<TO> Spec<TO>(SpecificationSelectIQueryableSpec<T, TO> spec, FluentPagination pagination = null);
+public virtual List<TO> Spec<TO>(FluentSelectSpecification<T, TO> spec, FluentPagination pagination = null);
 
 /// Executa uma solicitação baseada em uma especificação e retorna um resultado ou nulo quando a consulta não é satisfeita.
-public virtual T SpecOne(SpecificationIQueryableSpec<T> spec);
+public virtual T SpecOne(FluentSpecification<T> spec);
 
 /// Executa uma solicitação baseada em uma especificação e retorna um resultado ou nulo quando a consulta não é satisfeita.
-public virtual TO SpecOne<TO>(SpecificationSelectIQueryableSpec<T, TO> spec);
+public virtual TO SpecOne<TO>(FluentSelectSpecification<T, TO> spec);
 
 /// Atualiza um item do banco de dados baseado em seu identificador.
 public virtual void Update(T entity);
