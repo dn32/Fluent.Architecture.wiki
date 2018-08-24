@@ -10,7 +10,7 @@ Especificações podem ser utilizadas à partir do *Controller* ou do *Serviço*
 ##### A implementação padrão é como código abaixo:
 
 ```C++
-public class UserByEmail : SpecificationIQueryableSpec<User>
+public class UserByEmail : FluentSpecification<User>
 {
     private readonly string _email;
 
@@ -25,7 +25,7 @@ public class UserByEmail : SpecificationIQueryableSpec<User>
     }
 }
 ```
-Ao implementar a classe *SpecificationIQueryableSpec<T>*, deve-se informar a entidade para a qual se deseja uma especificação. No exemplo acima *User* é a entidade.
+Ao implementar a classe *FluentSpecification<T>*, deve-se informar a entidade para a qual se deseja uma especificação. No exemplo acima *User* é a entidade.
 
 **UserByEmail** agora é a especificação de como se consulta no banco de dados a entidade *User* por meio do e-mail.
 
@@ -51,7 +51,7 @@ _SpecOne é um método nativo da arquitetura que retorna apenas o primeiro regis
 Para tal vamos ver dois exemplos:
 
 ```C++
-public class UserIdByEmail : SpecificationSelectIQueryableSpec<User, int>
+public class UserIdByEmail : FluentSelectSpecification<User, int>
 {
     private readonly string _email;
 
@@ -78,7 +78,7 @@ public class UserService : FluentService<User>
 ```
 Note que o exemplo acima é muito parecido com o anterior, mas dessa vez retornamos apenas o Id do usuário.
 
-Agora o `UserIdByEmail` herda de **SpecificationSelectIQueryableSpec** que exige dois parâmetros. O tipo de entidade de consulta e o tipo de retorno. O tipo de retorno pode ser um objeto complexo, ou um tipo primitivo como o do exemplo.
+Agora o `UserIdByEmail` herda de **FluentSelectSpecification** que exige dois parâmetros. O tipo de entidade de consulta e o tipo de retorno. O tipo de retorno pode ser um objeto complexo, ou um tipo primitivo como o do exemplo.
 
 O método `Spec` agora deve retornar `IQueryable<int>` e um `Select(x => x.Id)` foi adicionado para oferecer isso.
 
@@ -86,7 +86,7 @@ O método `Spec` agora deve retornar `IQueryable<int>` e um `Select(x => x.Id)` 
 ##### O último exemplo mostra uma forma mais complexa de implementação:
 
 ```C++
-public class UserByEmail: SpecificationSelectIQueryableSpec<User, UserDto>
+public class UserByEmail: FluentSelectSpecification<User, UserDto>
 {
     private readonly string _email;
 
@@ -124,7 +124,7 @@ public class UserService : FluentService<User>
 
 Note que o exemplo acima é parecido com o anterior, mas dessa vez retornamos *UserDto*.
 
-Agora o **SpecificationSelectIQueryableSpec** recebe `UserDto` como segundo parâmetro e o retorno de `Spec` é `IQueryable<UserDto>`.
+Agora o **FluentSelectSpecification** recebe `UserDto` como segundo parâmetro e o retorno de `Spec` é `IQueryable<UserDto>`.
 
 Observe ainda que por meio da instrução `var authorizations = Get<Authorization>()` conseguimos obter a referência ao registros de *Authorization*, o que nos permite fazer Join durante nossas especificações Linq.
 
