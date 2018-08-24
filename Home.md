@@ -52,7 +52,7 @@ public class User : FluentEntity
 ### 6° Passo:
 Crie um specification
 ```C++
-public class UserByEmail : SpecificationIQueryableSpec<User>
+public class UserByEmail : FluentSpecification<User>
 {
     private readonly string _email;
 
