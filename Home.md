@@ -150,7 +150,7 @@ O resultado:
 ```
 É possível fazer a busca a esse elemento agora: http://localhost:13608/User/GetUserByEMail?id=4
 
-### 10° passo:
+### 11° passo:
 Adicione o filtro **FluentExceptionHandlerAttribute** de controle de exceções à classe FilterConfig ou equivalente, ficando como a seguir:
 
 ```C++
