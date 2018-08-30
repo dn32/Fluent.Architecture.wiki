@@ -169,8 +169,8 @@ Execute e tente: http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
 
 ```C++
 {
-	Message:  "An entity with any of these keys already exists in the database: {Id:0}, {Email:'max@mail.com'}",
-	ValidationError:  true
+    Message:  "An entity with any of these keys already exists in the database: {Id:0}, {Email:'max@mail.com'}",
+    ValidationError:  true
 }
 ```
 O erro de validação refere-se ao e-mail repetido no banco de dados. Quando decoramos a propriedade Email de User com **FluentUniqueKey**, informamos para o sistema que não é permitido duplicação do valor desse campo.
