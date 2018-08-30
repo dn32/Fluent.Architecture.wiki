@@ -3,7 +3,6 @@
 #### Uma arquitetura que pretende simplificar a forma como se escreve códigos para o dia-a-dia
 Ferramentas necessárias:
 - Visual Studio 2015/2017
-- SQL Managment Studio
 
 ---
 
@@ -55,10 +54,18 @@ public class User : FluentEntity
 ```
 
 ### 6° passo:
-Crie um controller
+Crie um controller com os métodos conforme abaixo:
 ```C++
+using System.Web.Mvc;
+using Fluent.Architecture.Controllers;
+
 public class UserController : FluentController<User>
 {
+    public JsonResult Add(User user)
+    {
+		 return Json(Service.Add(user));
+    }
+    
     public JsonResult GetUserById(int id)
     {
         return Json(Service.Find(new User { Id = id }));
@@ -66,33 +73,24 @@ public class UserController : FluentController<User>
 }
 ```
 
-### 7° Passo:
-Adicione dados ao seu banco de dados executando esses comandos no SQL Managment Studio:
-```SQL
-insert into users values ('Alex', 'alex@mail.com');
-insert into users values ('Maria', 'maria@mail.com');
-insert into users values ('Stive', 'stive@mail.com')
-```
-### 8° Passo:
-Execute a aplicação e acesse o endereço da aplicação.
-Exemplo: http://localhost:13608/User/GetUserById?id=2
-Note que a porta que está *13608* deve ser alterada para a porta correta de sua aplicação.
-O banco de dados será criado agora baseado na entidade já criada.
+Execute a aplicação e famos fazer um cadastro de usuário como no exemplo abaixo:
 
-O resultado deve ser algo como:
+http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
+
+>Altere a porta de 9054 para a porta designada pelo Visual Studio para sua aplicação.
+>Note que estamos utilizando o método GET para cadastro apenas para exemplo, mas basta decorar o método com HttpPost para restringir a Post.`
+
+O resultado:
 ```C++
 {
-   Id: 2,
-   Name: "Maria",
-   Email: "maria@mail.com"
+   Id:  1,
+   Name:  "Max",
+   Email:  "max@mail.com"
 }
 ```
----
-Vamos avançar um pouco, criando uma especificação de consulta:
+Para consultar a entidade cadastrada, utilize a url como a seguir:  Exemplo: http://localhost:13608/User/GetUserById?id=1
 
----
-
-### 9° Passo:
+### 7° Passo:
 Crie um specification
 ```C++
 public class UserByEmail : FluentSpecification<User>
@@ -116,7 +114,7 @@ public class UserByEmail : FluentSpecification<User>
 }
 ```
 
-### 10° passo:
+### 8° passo:
 Adicione esse novo método ao seu controller:
 ```C++
  public JsonResult GetUserByEMail(string email)
@@ -125,32 +123,11 @@ Adicione esse novo método ao seu controller:
  }
 ```
 Execute a aplicação e acesse o endereço da aplicação.
-Exemplo: http://localhost:13608/User/GetUserByEMail?id=2
+Exemplo: http://localhost:13608/User/GetUserByEMail?Email=max@mail.com
 
 ---
-Agora que conseguimos buscar por e-mail, vamos fazer um cadastro:
 
-Adicione o código abaixo ao seu controller:
-```C++
- public JsonResult Add(User user)
- {
-     return Json(Service.Add(user));
- }
-```
-Execute e tente: http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
-`Note que estamos utilizando o método GET para cadastro apenas para exemplo,`
-
-O resultado:
-```C++
-{
-   Id:  4,
-   Name:  "Max",
-   Email:  "max@mail.com"
-}
-```
-É possível fazer a busca a esse elemento agora: http://localhost:13608/User/GetUserByEMail?id=4
-
-### 11° passo:
+### 9° passo:
 Adicione o filtro **FluentExceptionHandlerAttribute** de controle de exceções à classe FilterConfig ou equivalente, ficando como a seguir:
 
 ```C++
