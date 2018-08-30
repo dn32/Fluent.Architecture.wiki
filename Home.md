@@ -1,3 +1,4 @@
+
 # Fluent Architecture
 #### Uma arquitetura que pretende simplificar a forma como se escreve códigos para o dia-a-dia
 Ferramentas necessárias:
@@ -45,11 +46,54 @@ Crie uma entidade:
 public class User : FluentEntity
 {
     public int Id { get; set; }
+    
     public string Name { get; set; }
+    
+    [FluentUniqueKey]
     public string Email { get; set; }
 }
 ```
-### 6° Passo:
+
+### 6° passo:
+Crie um controller
+```C++
+public class UserController : FluentController<User>
+{
+	public JsonResult GetUserById(int id)
+	{
+	    return Json(Service.Find(new User { Id = id }));
+	}
+}
+```
+
+### 7° Passo:
+Adicione dados ao seu banco de dados executando esses comandos no SQL Managment Studio:
+```SQL
+insert into users values ('Alex', 'alex@mail.com');
+insert into users values ('Maria', 'maria@mail.com');
+insert into users values ('Stive', 'stive@mail.com')
+```
+### 8° Passo:
+Execute a aplicação e acesse o endereço da aplicação.
+Exemplo: http://localhost:13608/User/GetUserById?id=2
+Note que a porta que está *13608* deve ser alterada para a porta correta de sua aplicação.
+O banco de dados será criado agora baseado na entidade já criada.
+
+```
+O resultado deve ser algo como:
+```Json2
+{
+   Id: 2,
+   Name: "Maria",
+   Email: "maria@mail.com"
+}
+```
+---
+Vamos avançar um pouco, criando uma especificação de consulta:
+
+---
+
+### 9° Passo:
 Crie um specification
 ```C++
 public class UserByEmail : FluentSpecification<User>
@@ -73,39 +117,47 @@ public class UserByEmail : FluentSpecification<User>
 }
 ```
 
-### 6° passo:
-Crie um controller
+### 10° passo:
+Adicione esse novo método ao seu controller:
 ```C++
-public class UserController : FluentController<User>
-{
-   public JsonResult GetUserByEMail(string email)
-   {
-       return Json(Service.SpecOne(new UserByEmail(Service, email)), JsonRequestBehavior.AllowGet);
-   }
-}
+ public JsonResult GetUserByEMail(string email)
+ {
+     return Json(Service.SpecOne(new UserByEmail(Service, email)), JsonRequestBehavior.AllowGet);
+ }
 ```
-### 7° Passo:
 Execute a aplicação e acesse o endereço da aplicação.
-Exemplo: http://localhost:13608/User/GetUserByEMail?email=maria@mail.com
-Note que a porta que está *13608* deve ser alterada para a porta correta de sua aplicação.
-O banco de dados será criado agora baseado na entidade já criada.
+Exemplo: http://localhost:13608/User/GetUserByEMail?id=2
 
-### 8° Passo:
-Adicione dados ao seu banco de dados executando esses comandos no SQL Managment Studio:
-```SQL
-insert into users values ('Alex', 'alex@mail.com');
-insert into users values ('Maria', 'maria@mail.com');
-insert into users values ('Stive', 'stive@mail.com')
+---
+Agora que conseguimos buscar por e-mail, vamos fazer um cadastro:
+
+Adicione o código abaixo ao seu controller:
+```C++
+ public JsonResult Add(User user)
+ {
+     return Json(Service.Add(user));
+ }
 ```
-Atualize a página da aplicação no browser.
-O resultado deve ser algo como:
-```Json2
+Execute e tente: http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
+`Note que estamos utilizando o método GET para cadastro apenas para exemplo,`
+
+O resultado:
+```Json
 {
-   Id: 2,
-   Name: "Maria",
-   Email: "maria@mail.com"
+	Id:  4,
+	Name:  "Max",
+	Email:  "max@mail.com"
 }
 ```
+É possível fazer a busca a esse elemento agora: http://localhost:13608/User/GetUserByEMail?id=4
+
+Note que ao executar a insersão novamente teremos um erro serializado em Json.
+
+Execute e tente: http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
+
+O erro de validação refere-se ao e-mail repetido no banco de dados. Quando decoramos a propriedade Email de User com [FluentUniqueKey], informamos para o sistema que não é permitido duplicação do valor desse campo.
+
+Veja mais sobre validação em [Validação](Validação).
 
 ### Está tudo pronto para iniciar o trabalho.
 ---
