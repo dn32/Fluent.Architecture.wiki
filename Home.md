@@ -25,23 +25,26 @@ Informe os dados corretos de conexão com SQL Server e um nome para um banco de 
 </connectionStrings>
 ```
 ### 4° Passo:
-Inicialize a arquitetura por meio do método de start de sua aplicação informando a string de conexão do banco de dados:
+Inicialize a arquitetura por meio do método de start de sua aplicação no global.asax.cs ou equivalente, informando a string de conexão do banco de dados:
 
 ```C++
-public class Program
+public class WebApiApplication : System.Web.HttpApplication
 {
-    // ou Application_Start caso esteja utilizando .Net framework    
-    public static void Main(string[] args) 
+    protected void Application_Start()
     {
-       var connectionString = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
-       Fluent.Architecture.Setup.Initialize(connectionString, createDatabaseIfNotExists: true);
+        var connectionString = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
+        Fluent.Architecture.Setup.Initialize(connectionString, createDatabaseIfNotExists: true);
     }
 }
 ```
 ### 5º Passo:
 Crie uma entidade:
 ```C++
-[Table("Users")]
+using System.ComponentModel.DataAnnotations.Schema;
+using Fluent.Architecture.Attributes;
+using Fluent.Architecture.Model;
+
+Table("Users")]
 public class User : FluentEntity
 {
     public int Id { get; set; }
@@ -131,6 +134,8 @@ Exemplo: http://localhost:13608/User/GetUserByEMail?Email=max@mail.com
 Adicione o filtro **FluentExceptionHandlerAttribute** de controle de exceções à classe FilterConfig ou equivalente, ficando como a seguir:
 
 ```C++
+using Fluent.Architecture.Filters;
+
 public class FilterConfig
 {
     public static void RegisterGlobalFilters(GlobalFilterCollection filters)
