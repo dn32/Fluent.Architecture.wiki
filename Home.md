@@ -17,7 +17,7 @@ Install-Package Fluent.Architecture -Version 1.0.0-beta86
 *Veja a última versão disponível em [Nuget](https://www.nuget.org/packages/Fluent.Architecture/)*
 
 ### 3° Passo:
-Adicione a chave de endereço do banco de dados no *web.config* da aplicação dentro da tag *configuration*, logo após a tag *configSections*. `Em net core, faça o equivalente, considerando o passo seguinte.`
+Adicione a chave de endereço do banco de dados no *web.config* da aplicação dentro da tag *configuration*, logo após a tag *configSections* (se houver). `Em net core, faça o equivalente, considerando o passo seguinte.`
 Informe os dados corretos de conexão com SQL Server e um nome para um banco de dados que ainda não existe. O banco de dados será criado pela aplicação.
 ```XML
 <connectionStrings>
