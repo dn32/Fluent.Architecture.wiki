@@ -150,11 +150,30 @@ O resultado:
 ```
 É possível fazer a busca a esse elemento agora: http://localhost:13608/User/GetUserByEMail?id=4
 
+### 10° passo:
+Adicione o filtro **FluentExceptionHandlerAttribute** de controle de exceções à classe FilterConfig ou equivalente, ficando como a seguir:
+
+```C++
+public class FilterConfig
+{
+    public static void RegisterGlobalFilters(GlobalFilterCollection filters)
+    {
+        filters.Add(new HandleErrorAttribute());
+        filters.Add(new FluentExceptionHandlerAttribute());
+    }
+}
+```
 Note que ao executar a insersão novamente teremos um erro serializado em Json.
 
 Execute e tente: http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
 
-O erro de validação refere-se ao e-mail repetido no banco de dados. Quando decoramos a propriedade Email de User com [FluentUniqueKey], informamos para o sistema que não é permitido duplicação do valor desse campo.
+```C++
+{
+	Message:  "An entity with any of these keys already exists in the database: {Id:0}, {Email:'max@mail.com'}",
+	ValidationError:  true
+}
+```
+O erro de validação refere-se ao e-mail repetido no banco de dados. Quando decoramos a propriedade Email de User com **FluentUniqueKey**, informamos para o sistema que não é permitido duplicação do valor desse campo.
 
 Veja mais sobre validação em [Validação](Validação).
 
