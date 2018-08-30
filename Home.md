@@ -79,9 +79,8 @@ Exemplo: http://localhost:13608/User/GetUserById?id=2
 Note que a porta que está *13608* deve ser alterada para a porta correta de sua aplicação.
 O banco de dados será criado agora baseado na entidade já criada.
 
-```
 O resultado deve ser algo como:
-```Json2
+```Json
 {
    Id: 2,
    Name: "Maria",
