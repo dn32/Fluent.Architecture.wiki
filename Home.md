@@ -61,6 +61,11 @@ public class UserByEmail : FluentSpecification<User>
         _email = email;
     }
 
+    public override Expression<Func<User, object>> Order()
+    {
+        return x => x.Name;
+    }
+
     public override IQueryable<User> Spec(IQueryable<User> query)
     {
         return query.Where(x => x.Email.Equals(_email, System.StringComparison.InvariantCultureIgnoreCase));
