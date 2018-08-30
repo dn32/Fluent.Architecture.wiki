@@ -59,10 +59,10 @@ Crie um controller
 ```C++
 public class UserController : FluentController<User>
 {
-	public JsonResult GetUserById(int id)
-	{
-	    return Json(Service.Find(new User { Id = id }));
-	}
+    public JsonResult GetUserById(int id)
+    {
+        return Json(Service.Find(new User { Id = id }));
+    }
 }
 ```
 
@@ -82,9 +82,9 @@ O banco de dados será criado agora baseado na entidade já criada.
 O resultado deve ser algo como:
 ```C++
 {
-	Id: 2,
-	Name: "Maria",
-	Email: "maria@mail.com"
+   Id: 2,
+   Name: "Maria",
+   Email: "maria@mail.com"
 }
 ```
 ---
@@ -143,9 +143,9 @@ Execute e tente: http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
 O resultado:
 ```C++
 {
-	Id:  4,
-	Name:  "Max",
-	Email:  "max@mail.com"
+   Id:  4,
+   Name:  "Max",
+   Email:  "max@mail.com"
 }
 ```
 É possível fazer a busca a esse elemento agora: http://localhost:13608/User/GetUserByEMail?id=4
