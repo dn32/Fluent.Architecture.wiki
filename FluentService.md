@@ -47,7 +47,7 @@ public class UserController : FluentController<User>
     public bool Exists(int id)
     {
         var spec = new UserSpec(id);
-        return Service.Add(spec);
+        return Service.Exists(spec);
     }
 }
 ```
