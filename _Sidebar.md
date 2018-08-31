@@ -6,5 +6,6 @@
     * [FluentService](FluentService)
     * [Paginação](Paginação)
     * [HttpContext](HttpContext)
-* ~~~[Validação -pendente-](Validação)~~~
+* [Validação](Validação)
 * ~~~[Repositório -pendente-](Repositório)~~~
+* [Propagação -pendente-](Propagação)
