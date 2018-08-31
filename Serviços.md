@@ -2,9 +2,9 @@ O serviço é o processador das regras de negócio do sistema.
 
 Cada controller, tem um serviço padrão vinculado por meio da herança `FluentController<T>` ou `FluentServiceController<TS>`. No primeiro caso, o serviço padrão é um `FluentService<T>`. No segundo caso, o serviço é o `TS` que deve ser um serviço customizado.
 
-O vinculo entre o controller e o serviço é automático, portanto, todo controller pode a qualquer momento chamar um serviço simplesmente mencionando o termo `Servico.xtpo`, onde *xpto* é  o método ou propriedade do serviço desejado.
+O vinculo entre o controller e o serviço é automático, portanto, todo controller pode a qualquer momento chamar seu serviço simplesmente mencionando o termo `Servico.xtpo`, onde *xpto* é  o método ou propriedade do serviço desejado.
 
-Vamos avaliar alguns exemplos já mencionados no anteriormente para um melhor detalhamento:
+Vamos avaliar alguns exemplos já mencionados anteriormente para um melhor detalhamento:
 ```C++
 public class UserController : FluentController<User>
 {
