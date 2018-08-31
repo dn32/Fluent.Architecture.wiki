@@ -40,7 +40,7 @@ public virtual TO SpecOne<TO>(FluentSelectSpecification<T, TO> spec);
 /// Atualiza um item do banco de dados baseado em seu identificador.
 public virtual void Update(T entity);
 ```
-Veja um exemplo de como utilizar o método _Add_ à partir do controlador:
+Veja um exemplo de como utilizar o método _Exists_ à partir do controlador:
 ```C++
 public class UserController : FluentController<User>
 {
