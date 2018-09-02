@@ -70,7 +70,7 @@ public Course Find()
 }
 ```
 O retorno será como a seguir:
-```JSON
+```CSharp
 {
 	Id: 1,
 	Title: "English Title",
@@ -88,7 +88,7 @@ public Course FindPtBr()
 }
 ```
 O retorno será como a seguir:
-```JSON
+```CSharp
 {
 	Id: 1,
 	Title: "Título em portugês",
