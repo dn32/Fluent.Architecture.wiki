@@ -10,7 +10,7 @@ Vaja a hierarquia:
 `User < FluentEntity < BaseEntity`
 
 A implementação fica como a seguir:
-```C++
+```CSharp
 public class User: FluentEntity
 {
     public int Id { get; set; }
@@ -28,7 +28,7 @@ public class User: FluentEntity
 > da propriedade não possa ser Id, deve-se usar um atributo para
 > identifica-lo como chave da entidade.
 
->```C++
+>```CSharp
 >public class User: FluentEntity
 >{
 >     [Key]
@@ -37,7 +37,7 @@ public class User: FluentEntity
 >```
 >É possível também definir chave composta. Nesse caso, faz-se necessário informar a ordem das chaves. 
 >Veja um exemplo:
->```C++
+>```C#
 >public class User : FluentEntity
 >{
 >    [Key, Column(Order = 0)]
@@ -52,7 +52,7 @@ public class User: FluentEntity
 
 #### Entidades que herdem de *FluentEntity* serão adicionadas no contexto da aplicação para operações com banco de dados.
 O mapeamento para o banco de dados será feito de forma automática, portando, caso o nome da tabela ou coluna do banco de dados não seja igual ao nome da propriedade, faz-se necessário decorar a entidade com alguns atributos conforme exemplo abaixo:
-```C++
+```C#
 using System;
 using System.ComponentModel.DataAnnotations.Schema;
 using Fluent.Architecture.Model;
@@ -62,8 +62,8 @@ namespace Fluent.Architecture.Sample.Service
     [Table("users")]
     public class User: FluentEntity
     {
-	    [Key] 
-	    public int PersonId { get; set;  }
+	[Key] 
+	public int PersonId { get; set;  }
 
         [Column("registration_date")]
         public virtual DateTime RegistrationDate { get; set; }
@@ -84,7 +84,7 @@ Caso deseja criar entidades que não tenham interação com banco de dados, exis
  
 
  1. Criando uma classe abstrata que herde de _FluentEntity_.
-```C++
+```C#
 public abstract class Reports : FluentEntity
 {
     public int DataCount { get; set; }
@@ -95,14 +95,14 @@ Veja a hierarquia:
 
  `User < BaseEntity`
 
-```C++
+```C#
 public class Reports : BaseEntity
 {
     public int DataCount { get; set; }
 }
 ```
  3.  Fazendo uso do atributo NotDbEntity.
-```C++
+```C#
 [NotDbEntity]
 public class Reports : FluentEntity
 {
