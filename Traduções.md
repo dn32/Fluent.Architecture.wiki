@@ -5,7 +5,7 @@ Para que uma entidade possa comportar o modelo de tradução da arquitetura, ess
 
 Vaja a hierarquia:
 
-`Course < FluentGlobalizedEntity < FluentEntity < BaseEntity`
+`Course < FluentGlobalizedEntity < FluentIdEntity < FluentEntity < BaseEntity`
 
 A implementação fica como a seguir:
 ```CSharp
