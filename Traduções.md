@@ -11,8 +11,6 @@ A implementação fica como a seguir:
 ```CSharp
 public class Course : FluentGlobalizedEntity
 {
-    public int Id { get; set; }
-
     [FluentGlobalization]
     public string Title { get; set; }
 
