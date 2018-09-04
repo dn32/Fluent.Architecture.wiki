@@ -12,7 +12,7 @@ Crie uma aplicação web por meio do Visual Studio, utilizando o **Net Framework
 ### 2° Passo:
 Adicione a referencia do pacote ao seu projeto por meio do gerenciador de pacotes do nuget
 ```nuget
-Install-Package Fluent.Architecture -Version 1.0.0-RC2
+Install-Package Fluent.Architecture -Version 1.0.0-RC6
 ```
 *Veja a última versão disponível em [Nuget](https://www.nuget.org/packages/Fluent.Architecture/)*
 
