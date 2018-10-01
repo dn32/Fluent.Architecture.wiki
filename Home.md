@@ -122,7 +122,7 @@ Adicione esse novo método ao seu controller:
 ```C++
  public JsonResult GetUserByEMail(string email)
  {
-     return Json(Service.SpecOne(new UserByEmail(Service, email)), JsonRequestBehavior.AllowGet);
+     return Json(Service.FirstOrDefault(new UserByEmail(Service, email)), JsonRequestBehavior.AllowGet);
  }
 ```
 Execute a aplicação e acesse o endereço da aplicação.

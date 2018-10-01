@@ -32,10 +32,10 @@ public virtual List<T> Spec(FluentSpecification<T> spec, FluentPagination pagina
 public virtual List<TO> Spec<TO>(FluentSelectSpecification<T, TO> spec, FluentPagination pagination = null);
 
 /// Executa uma solicitação baseada em uma especificação e retorna um resultado ou nulo quando a consulta não é satisfeita.
-public virtual T SpecOne(FluentSpecification<T> spec);
+public virtual T FirstOrDefault(FluentSpecification<T> spec);
 
 /// Executa uma solicitação baseada em uma especificação e retorna um resultado ou nulo quando a consulta não é satisfeita.
-public virtual TO SpecOne<TO>(FluentSelectSpecification<T, TO> spec);
+public virtual TO FirstOrDefault<TO>(FluentSelectSpecification<T, TO> spec);
 
 /// Atualiza um item do banco de dados baseado em seu identificador.
 public virtual void Update(T entity);

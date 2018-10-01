@@ -40,11 +40,11 @@ public class UserService : FluentService<User>
 {
     public User GetUserByEmail()
     {
-        return UserService.SpecOne(new UserByEmail(this, "mail@test.com.br"));
+        return UserService.FirstOrDefault(new UserByEmail(this, "mail@test.com.br"));
     }
 }
 ```
-_SpecOne é um método nativo da arquitetura que retorna apenas o primeiro registro encontrado, ou null caso não encontre nenhum registro. Ha vários outro métodos como esse em [FluentService](FluentService)._
+_FirstOrDefault é um método nativo da arquitetura que retorna apenas o primeiro registro encontrado, ou null caso não encontre nenhum registro. Ha vários outro métodos como esse em [FluentService](FluentService)._
 
 ---
 ##### A segunda forma de implementação é para cenários em que o retorno é diferente do objeto solicitado.
@@ -72,7 +72,7 @@ public class UserService : FluentService<User>
 {
     public int GetUserByEmail()
     {
-        return UserService.SpecOne(new UserIdByEmail(this, "mail@test.com.br"));
+        return UserService.FirstOrDefault(new UserIdByEmail(this, "mail@test.com.br"));
     }
 }
 ```
@@ -117,7 +117,7 @@ public class UserService : FluentService<User>
 {
     public UserDto GetUserByEmail()
     {
-        return UserService.SpecOne(new UserByEmail(this, "mail@test.com.br"));
+        return UserService.FirstOrDefault(new UserByEmail(this, "mail@test.com.br"));
     }
 }
 ```
