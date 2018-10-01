@@ -44,7 +44,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Fluent.Architecture.Attributes;
 using Fluent.Architecture.Model;
 
-Table("Users")]
+[Table("Users")]
 public class User : FluentEntity
 {
     public int Id { get; set; }
