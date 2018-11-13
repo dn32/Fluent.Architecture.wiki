@@ -7,7 +7,7 @@ Ferramentas necessárias:
 ---
 
 ### 1° Passo:
-Crie uma aplicação web por meio do Visual Studio, utilizando o **Net Framework 4.6.1**, ou **~~~Net Core 2.1~~~**.
+Crie uma aplicação web por meio do Visual Studio, utilizando o **Net Framework 4.6.1**, ou **~~Net Core 2.1~~**.
 
 ### 2° Passo:
 Adicione a referencia do pacote ao seu projeto por meio do gerenciador de pacotes do nuget
