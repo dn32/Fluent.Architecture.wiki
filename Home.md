@@ -66,7 +66,7 @@ public class UserController : FluentController<User>
 {
     public JsonResult Add(User user)
     {
-		 return Json(Service.Add(user));
+	return Json(Service.Add(user));
     }
     
     public JsonResult GetUserById(int id)
