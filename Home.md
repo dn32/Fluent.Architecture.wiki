@@ -3,7 +3,7 @@
 # Fluent Architecture
 #### Uma arquitetura que pretende simplificar a forma como se escreve códigos para o dia-a-dia
 Ferramentas necessárias:
-- Visual Studio 2015/2017
+- Visual Studio 2017/2019 ou Visual Studio Code
 
 ---
 
@@ -31,35 +31,23 @@ Install-Package Fluent.Architecture.EntityFramework.SqlServer
 
 ### 3° Passo:
 Crie uma classe que será responsável pela inicialização da arquitetura, conforme exemplo abaixo:
-```C++
-public class Inicializacao
+```C#
+using Fluent.Architecture;
+using Fluent.Architecture.EntityFramework;
+using Fluent.Architecture.EntityFramework.PostgreSQL;
+using System;
+
+public class ArchitectureInit
 {
-    public static void Inicialize(IServiceProvider serviceProvider)
+    public static void Setup(IServiceProvider serviceProvider)
     {
-        Setup
+        Fluent.Architecture.Setup
         .Init()
-        .AddConnectionString(GetMySQLConnectionString, true, typeof(EfContextMySQL)) // Adicione aqui todos os tipos de banco de dados desejados
-        .AddConnectionString(GetPostgreConnectionString, false, typeof(EfContextPostgreSQL))
-        .AddConnectionString(GetOracleConnectionString, false, typeof(EfContextOracle))
         .SetServiceProvider(serviceProvider)
         .UseEntityFramework()
+        .AddConnectionString("Server=localhost;Database=testDb;Uid=root;Pwd=admin;", createDatabaseIfNotExists: true, typeof(EfContextPostgreSQL))
         .Build()
         .Run();
-    }
-
-    public static string GetPostgreConnectionString(UserSessionRequest userSessionRequest)
-    {
-        return "string de conexão do postree";
-    }
-
-    public static string GetMySQLConnectionString(UserSessionRequest userSessionRequest)
-    {
-        return "string de conexão do mysql";
-    }
-
-    public static string GetOracleConnectionString(UserSessionRequest userSessionRequest)
-    {
-        return "string de conexão do oracle";
     }
 }
 ```
@@ -67,7 +55,8 @@ public class Inicializacao
 À partir do Startup de sua aplicação, inicialize a arquitetura:
 
 #### Exemplo no .Net Core
-```C++
+```#
+... Startup.cs ...
 public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
     if (env.IsDevelopment())
@@ -79,62 +68,96 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 
     Inicializacao.Inicialize(app.ApplicationServices); //A inicialização da arquitetura
 }
+...
 ```
 #### Exemplo no .Net Framework
-```C++
+```C#
 
 public class WebApiApplication : System.Web.HttpApplication
 {
     protected void Application_Start()
     {
-        Inicializacao.Inicialize(app.ApplicationServices); //A inicialização da arquitetura
+        Inicializacao.Inicialize(null); //A inicialização da arquitetura
     }
 }
 ```
 ### 5º Passo:
 Crie uma entidade:
 ```C#
-using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Fluent.Architecture.Attributes;
 using Fluent.Architecture.Entities;
 using Fluent.Architecture.EntityFramework;
 
-[DbType(FluentDbType.ORACLE)]
-[Table("Users")]
+[Table("Users"), DbType(FluentDbType.MYSQL)]
 public class User : FluentEntity
 {
-	[Key]
-    public int Id { get; set; }
-    
-    public string Name { get; set; }
-    
+    [Key]
+    public int Code { get; set; }
+
     [FluentUniqueKey]
     public string Email { get; set; }
+
+    public string Name { get; set; }
 }
 ```
-
+> Note que usamos o atributo _Table_ para indicar o nome da tabela do banco de dados e o atributo _DbType_ para indicar o tipo de banco de dados a ser usado por essa entidade.
+> Uma entidade sempre deve ser criada para um tipo de banco de dados específico. Em casos em que se deseja criar um Model e não uma entidade, deve se tratar de forma um pouco diferente. Veja mais em:  [Entidade](Entidade)
 ### 6° passo:
-Crie um controller com os métodos conforme abaixo:
+Crie um controller  conforme abaixo:
 ```C++
-using System.Web.Mvc;
 using Fluent.Architecture.Controllers;
+using Microsoft.AspNetCore.Mvc;
 
+[Route("api/[Controller]")]
 public class UserController : FluentController<User>
 {
-    public JsonResult Add(User user)
+    // GET api/controller?code=123
+    [HttpGet]
+    public User Find([FromQuery] User entity)
     {
-	return Json(Service.Add(user));
+        return Service.Find(entity);
     }
-    
-    public JsonResult GetUserById(int id)
+
+    // GET api/controller/Count
+    [HttpGet("Count")]
+    public object Count()
     {
-        return Json(Service.Find(new User { Id = id }));
+        return Service.Count();
+    }
+
+    // POST api/controller
+    [HttpPost]
+    public User Add([FromBody] User entity)
+    {
+        return Service.Add(entity);
+    }
+
+    // PUT api/controller
+    [HttpPut]
+    public User Update([FromBody] User entity)
+    {
+        return Service.Update(entity);
+    }
+
+    // DELETE api/controller
+    [HttpDelete]
+    public User Remove([FromBody] User entity)
+    {
+        return Service.Remove(entity);
+    }
+
+    // DELETE api/controller/RemoveRange
+    [HttpDelete("RemoveRange")]
+    public void RemoveRange([FromBody] User[] entidades)
+    {
+        Service.RemoveRange(entidades);
     }
 }
 ```
 
-Execute a aplicação e famos fazer um cadastro de usuário como no exemplo abaixo:
+Execute a aplicação e vamos fazer um cadastro de usuário como no exemplo abaixo:
 
 http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
 
