@@ -165,8 +165,7 @@ public class UserController : FluentController<User>
 Todos os métodos do controller estão prontos para serem executados.
 Execute a aplicação e teste os métodos.
 Baixe o template o template do link abaixo e importe no seu postman para facilitar os testes.
-[Template para importação](https://github.com/dn32/Fluent.Architecture/blob/master/Fluent.Architecture.Sample.API/postman/postman-user-v1.json)
-
+[Template para importação](https://github.com/dn32/Fluent.Architecture/blob/master/Fluent.Architecture.Sample.API/postman/postman-user-v1.json){:target="_blank"}
 
 ### 7° Passo:
 Crie um specification
