@@ -37,6 +37,11 @@ using Fluent.Architecture.EntityFramework;
 using Fluent.Architecture.EntityFramework.PostgreSQL;
 using System;
 
+using Fluent.Architecture;
+using Fluent.Architecture.EntityFramework;
+using Fluent.Architecture.EntityFramework.MySQL;
+using System;
+
 public class ArchitectureInit
 {
     public static void Setup(IServiceProvider serviceProvider)
@@ -45,7 +50,7 @@ public class ArchitectureInit
         .Init()
         .SetServiceProvider(serviceProvider)
         .UseEntityFramework()
-        .AddConnectionString("Server=localhost;Database=testDb;Uid=root;Pwd=admin;", createDatabaseIfNotExists: true, typeof(EfContextPostgreSQL))
+        .AddConnectionString("Server=localhost;Database=testDb;Uid=root;Pwd=admin;", createDatabaseIfNotExists: true, typeof(EfContextMySQL))
         .Build()
         .Run();
     }
@@ -56,6 +61,7 @@ public class ArchitectureInit
 
 #### Exemplo no .Net Core
 ```C#
+...
 public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
     if (env.IsDevelopment())
@@ -156,7 +162,8 @@ public class UserController : FluentController<User>
 }
 ```
 
-Execute a aplicação e vamos fazer um cadastro de usuário como no exemplo abaixo:
+Todos os métodos do controller estão prontos para serem executados.
+Execute a aplicação e teste os métodos.
 
 http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
 
