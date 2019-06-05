@@ -56,6 +56,7 @@ public class ArchitectureInit
     }
 }
 ```
+
 ### 4º Passo:
 À partir do Startup de sua aplicação, inicialize a arquitetura:
 
@@ -86,6 +87,7 @@ public class WebApiApplication : System.Web.HttpApplication
     }
 }
 ```
+
 ### 5º Passo:
 Crie uma entidade:
 ```C#
@@ -109,6 +111,7 @@ public class User : FluentEntity
 ```
 > Note que usamos o atributo _Table_ para indicar o nome da tabela do banco de dados e o atributo _DbType_ para indicar o tipo de banco de dados a ser usado por essa entidade.
 > Uma entidade sempre deve ser criada para um tipo de banco de dados específico. Em casos em que se deseja criar um Model e não uma entidade, deve se tratar de forma um pouco diferente. Veja mais em:  [Entidade](Entidade)
+
 ### 6° passo:
 Crie um controller  conforme abaixo:
 ```C++
