@@ -1,4 +1,5 @@
 
+
 # Fluent Architecture
 #### Uma arquitetura que pretende simplificar a forma como se escreve códigos para o dia-a-dia
 Ferramentas necessárias:
@@ -7,46 +8,103 @@ Ferramentas necessárias:
 ---
 
 ### 1° Passo:
-Crie uma aplicação web por meio do Visual Studio, utilizando o **Net Framework 4.6.1**, ou **~~Net Core 2.1~~**.
+Crie uma aplicação web por meio do Visual Studio.
+Os seguintes frameworks são compatíveis:
+ - **Net Framework 4.6.1**
+ - **Net Core 2.1**
+ - **Net Core 2.2**
 
 ### 2° Passo:
 Adicione a referencia do pacote ao seu projeto por meio do gerenciador de pacotes do nuget
+
 ```nuget
-Install-Package Fluent.Architecture
+Install-Package Fluent.Architecture.Core
+Install-Package Fluent.Architecture.EntityFramework
 ```
-*Veja a última versão disponível em [Nuget](https://www.nuget.org/packages/Fluent.Architecture/)*
+Escolha os pacotes abaixo de acordo com os bancos de dados a serem usados na aplicação:
+```nuget
+Install-Package Fluent.Architecture.EntityFramework.MySQL
+Install-Package Fluent.Architecture.EntityFramework.Oracle
+Install-Package Fluent.Architecture.EntityFramework.PostgreSQL
+Install-Package Fluent.Architecture.EntityFramework.SqlServer
+```
 
 ### 3° Passo:
-Adicione a chave de endereço do banco de dados no *web.config* da aplicação dentro da tag *configuration*, logo após a tag *configSections*. `Em net core, faça o equivalente, considerando o passo seguinte.`
-Informe os dados corretos de conexão com SQL Server e um nome para um banco de dados que ainda não existe. O banco de dados será criado pela aplicação.
-```XML
-<connectionStrings>
-    <add name="DefaultConnection" connectionString="Data Source=localhost\SQLEXPRESS; Database=test_db; Integrated Security=True" providerName="System.Data.SqlClient" />
-</connectionStrings>
-```
-### 4° Passo:
-Inicialize a arquitetura por meio do método de start de sua aplicação no global.asax.cs ou equivalente, informando a string de conexão do banco de dados:
-
+Crie uma classe que será responsável pela inicialização da arquitetura, conforme exemplo abaixo:
 ```C++
+public class Inicializacao
+{
+    public static void Inicialize(IServiceProvider serviceProvider)
+    {
+        Setup
+        .Init()
+        .AddConnectionString(GetMySQLConnectionString, true, typeof(EfContextMySQL)) // Adicione aqui todos os tipos de banco de dados desejados
+        .AddConnectionString(GetPostgreConnectionString, false, typeof(EfContextPostgreSQL))
+        .AddConnectionString(GetOracleConnectionString, false, typeof(EfContextOracle))
+        .SetServiceProvider(serviceProvider)
+        .UseEntityFramework()
+        .Build()
+        .Run();
+    }
+
+    public static string GetPostgreConnectionString(UserSessionRequest userSessionRequest)
+    {
+        return "string de conexão do postree";
+    }
+
+    public static string GetMySQLConnectionString(UserSessionRequest userSessionRequest)
+    {
+        return "string de conexão do mysql";
+    }
+
+    public static string GetOracleConnectionString(UserSessionRequest userSessionRequest)
+    {
+        return "string de conexão do oracle";
+    }
+}
+```
+### 4º Passo:
+À partir do Startup de sua aplicação, inicialize a arquitetura:
+
+#### Exemplo no .Net Core
+```C++
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+    if (env.IsDevelopment())
+    {
+        app.UseDeveloperExceptionPage();
+    }
+
+    app.UseMvc();
+
+    Inicializacao.Inicialize(app.ApplicationServices); //A inicialização da arquitetura
+}
+```
+#### Exemplo no .Net Framework
+```C++
+
 public class WebApiApplication : System.Web.HttpApplication
 {
     protected void Application_Start()
     {
-        var connectionString = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
-        Fluent.Architecture.Setup.Initialize(connectionString, createDatabaseIfNotExists: true);
+        Inicializacao.Inicialize(app.ApplicationServices); //A inicialização da arquitetura
     }
 }
 ```
 ### 5º Passo:
 Crie uma entidade:
 ```C++
+using System;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Fluent.Architecture.Attributes;
-using Fluent.Architecture.Model;
+using Fluent.Architecture.Entities;
+using Fluent.Architecture.EntityFramework;
 
+[DbType(FluentDbType.ORACLE)]
 [Table("Users")]
 public class User : FluentEntity
 {
+	[Key]
     public int Id { get; set; }
     
     public string Name { get; set; }
