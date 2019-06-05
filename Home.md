@@ -55,8 +55,7 @@ public class ArchitectureInit
 À partir do Startup de sua aplicação, inicialize a arquitetura:
 
 #### Exemplo no .Net Core
-```#
-... Startup.cs ...
+```C#
 public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
     if (env.IsDevelopment())
@@ -200,7 +199,7 @@ public class UserByEmail : FluentSpecification<User>
 
 ### 8° passo:
 Adicione esse novo método ao seu controller:
-```C++
+```C#
  public JsonResult GetUserByEMail(string email)
  {
      return Json(Service.FirstOrDefault(new UserByEmail(Service, email)), JsonRequestBehavior.AllowGet);
@@ -214,7 +213,7 @@ Exemplo: http://localhost:13608/User/GetUserByEMail?Email=max@mail.com
 ### 9° passo:
 Adicione o filtro **FluentExceptionHandlerAttribute** de controle de exceções à classe FilterConfig ou equivalente, ficando como a seguir:
 
-```C++
+```C#
 using Fluent.Architecture.Filters;
 
 public class FilterConfig
