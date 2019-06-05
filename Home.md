@@ -164,21 +164,9 @@ public class UserController : FluentController<User>
 
 Todos os métodos do controller estão prontos para serem executados.
 Execute a aplicação e teste os métodos.
+Baixe o template o template do link abaixo e importe no seu postman para facilitar os testes.
+[Template do postman para importação](blob/master/Fluent.Architecture.Sample.API/postman/postman-user-v1.json)
 
-http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
-
->Altere a porta de 9054 para a porta designada pelo Visual Studio para sua aplicação.
->Note que estamos utilizando o método GET para cadastro apenas para exemplo, mas basta decorar o método com HttpPost para restringir a Post.`
-
-O resultado:
-```C++
-{
-   Id:  1,
-   Name:  "Max",
-   Email:  "max@mail.com"
-}
-```
-Para consultar a entidade cadastrada, utilize a url como a seguir:  Exemplo: http://localhost:13608/User/GetUserById?id=1
 
 ### 7° Passo:
 Crie um specification
