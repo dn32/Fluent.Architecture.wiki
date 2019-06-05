@@ -93,7 +93,7 @@ public class WebApiApplication : System.Web.HttpApplication
 ```
 ### 5º Passo:
 Crie uma entidade:
-```C++
+```C#
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
