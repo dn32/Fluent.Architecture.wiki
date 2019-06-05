@@ -165,48 +165,65 @@ public class UserController : FluentController<User>
 Todos os métodos do controller estão prontos para serem executados.
 Execute a aplicação e teste os métodos.
 Baixe o template o template do link abaixo e importe no seu postman para facilitar os testes.
-[Template para importação](https://github.com/dn32/Fluent.Architecture/blob/master/Fluent.Architecture.Sample.API/postman/postman-user-v1.json){:target="_blank"}
+[Template para importação](https://github.com/dn32/Fluent.Architecture/blob/master/Fluent.Architecture.Sample.API/postman/postman-user-v1.json)
 
 ### 7° Passo:
-Crie um specification
-```C++
-public class UserByEmail : FluentSpecification<User>
+Crie uma especificação de consulta
+```C#
+using System;
+using System.Linq;
+using Fluent.Architecture.Specifications;
+
+public class UserByEmailSpec : FluentSpecification<User>
 {
-    private readonly string _email;
+    public string Email { get; set; }
 
-    public UserByEmail(TransactionalService service, string email) : base(service)
+    public UserByEmailSpec AddParameter(string email)
     {
-        _email = email;
+        Email = email;
+        return this;
     }
 
-    public override Expression<Func<User, object>> Order()
+    public override IQueryable<User> Where(IQueryable<User> query)
     {
-        return x => x.Name;
+        return query.Where(x => x.Email.Equals(Email, StringComparison.InvariantCultureIgnoreCase));
     }
 
-    public override IQueryable<User> Spec(IQueryable<User> query)
+    public override IOrderedQueryable<User> Order(IQueryable<User> query)
     {
-        return query.Where(x => x.Email.Equals(_email, System.StringComparison.InvariantCultureIgnoreCase));
+        return query.OrderBy(x => x.Name);
     }
 }
 ```
+> Uma especificação define um modelo de consulta e pode ser utilizada em vários métodos do FluentService<>.
 
 ### 8° passo:
 Adicione esse novo método ao seu controller:
 ```C#
- public JsonResult GetUserByEMail(string email)
- {
-     return Json(Service.FirstOrDefault(new UserByEmail(Service, email)), JsonRequestBehavior.AllowGet);
- }
+[HttpGet("GetUserByEMail")]
+public User GetUserByEMail(string email)
+{
+    var spec = CreateSpec<UserByEmailSpec>().AddParameter(email);
+    return Service.FirstOrDefault(spec);
+}
 ```
 Execute a aplicação e acesse o endereço da aplicação.
-Exemplo: http://localhost:13608/User/GetUserByEMail?Email=max@mail.com
+Exemplo: http://localhost:5000/api/user/GetUserByEMail?email=dn@dn32.com.br
 
 ---
 
 ### 9° passo:
 Adicione o filtro **FluentExceptionHandlerAttribute** de controle de exceções à classe FilterConfig ou equivalente, ficando como a seguir:
 
+#### Exemplo no .Net Core
+```C#
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddMvc(options => options.Filters.Add(new FluentExceptionHandlerAttribute()));
+}
+```
+
+#### Exemplo no .Net Framework
 ```C#
 using Fluent.Architecture.Filters;
 
@@ -219,10 +236,7 @@ public class FilterConfig
     }
 }
 ```
-Note que ao executar a insersão novamente teremos um erro serializado em Json.
-
-Execute e tente: http://localhost:9054/User/Add?Name=Max&Email=max@mail.com
-
+Eventuais erros agora serão apresentados da seguinte forma:
 ```C++
 {
     Message:  "An entity with any of these keys already exists in the database: {Id:0}, {Email:'max@mail.com'}",
